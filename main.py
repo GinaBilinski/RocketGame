@@ -56,7 +56,7 @@ moon_imgs = [
 
 # --- Game State ---
 running = True
-START_LEVEL = 4
+START_LEVEL = 0
 level = START_LEVEL
 frame_count = 0 
 PLANET_APPEAR_FRAME = 450 
@@ -163,7 +163,7 @@ while running:
 
         # Dezentes Aufhellen (max 70)
         overlay = pygame.Surface((WIDTH, HEIGHT))
-        alpha = 40 + int(30 * math.sin(progress * math.pi))  # sanftes Leuchten
+        alpha = 40 + int(30 * math.sin(progress * math.pi))  
         overlay.set_alpha(alpha)
         overlay.fill((255, 255, 255))
         screen.blit(overlay, (0, 0))
@@ -491,7 +491,7 @@ while running:
     for b in bullets:
         pygame.draw.rect(screen, (255, 200, 50), b)
 
-    # --- HUD ---
+    # --- Heads-Up Display ---
     font = pygame.font.SysFont(None, 36)
     if level < len(planets_data):
         level_name = planets_data[level]['name']
